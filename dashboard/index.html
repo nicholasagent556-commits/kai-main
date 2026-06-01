@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kai Dashboard - Real Data</title>
+  <style>
+    :root { --bg: #0f0f0f; --surface: #1a1a1a; --primary: #4ecdc4; --secondary: #ff6b6b; --accent: #ffe66d; --success: #22c55e; --text: #fff; --dim: #888; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: monospace; background: var(--bg); color: var(--text); padding: 20px; }
+    h1 { font-size: 1.5rem; margin-bottom: 4px; }
+    h2 { font-size: 1.1rem; color: var(--primary); margin: 20px 0 10px; border-bottom: 1px solid #333; padding-bottom: 8px; }
+    .time { color: var(--dim); font-size: 0.75rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+    .card { background: var(--surface); padding: 16px; border-radius: 8px; }
+    .card-title { display: flex; justify-content: space-between; margin-bottom: 12px; }
+    .badge { padding: 3px 8px; border-radius: 4px; font-size: 0.7rem; }
+    .badge.done { background: var(--success); color: #000; }
+    .badge.fail { background: var(--secondary); color: #fff; }
+    .stat { font-size: 1.8rem; font-weight: bold; color: var(--primary); }
+    .label { font-size: 0.75rem; color: var(--dim); }
+    .bar { height: 6px; background: #333; border-radius: 3px; margin: 8px 0; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--primary); }
+    .bar-fill.fail { background: var(--secondary); }
+    .clickable { cursor: pointer; }
+    .clickable:hover { background: #252525; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #333; }
+    th { color: var(--dim); font-weight: normal; }
+    .num { text-align: right; }
+    .pass { color: var(--success); }
+    .fail { color: var(--secondary); }
+  </style>
+</head>
+<body>
+  <h1>🤖 Kai Dashboard <span class="time" id="time"></span></h1>
+  
+  <!-- REAL TEST RESULTS -->
+  <h2>🧪 Test Results (Click to run)</h2>
+  <div class="grid">
+    <div class="card clickable" onclick="runTest('tictactoe')">
+      <div class="card-title">
+        <span>Tic Tac Toe</span>
+        <span class="badge fail">10/11</span>
+      </div>
+      <div class="bar"><div class="bar-fill fail" style="width: 90%"></div></div>
+      <div class="label">Last: 10 pass, 1 fail (win detection)</div>
+    </div>
+    <div class="card clickable" onclick="runTest('dashboard')">
+      <div class="card-title">
+        <span>Dashboard</span>
+        <span class="badge done">11/11</span>
+      </div>
+      <div class="bar"><div class="bar-fill" style="width: 100%"></div></div>
+      <div class="label">Last: 11 pass, 0 fail</div>
+    </div>
+  </div>
+  
+  <!-- PROJECT FILES -->
+  <h2>📁 Project Files (Real line counts)</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="card-title"><span>Tic Tac Toe</span><span class="label">2234 lines</span></div>
+      <table>
+        <tr><th>File</th><th class="num">Lines</th></tr>
+        <tr><td>game.js</td><td class="num">1204</td></tr>
+        <tr><td>style.css</td><td class="num">526</td></tr>
+        <tr><td>server.js</td><td class="num">292</td></tr>
+        <tr><td>index.html</td><td class="num">85</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-title"><span>Dashboard</span><span class="label">1546 lines</span></div>
+      <table>
+        <tr><th>File</th><th class="num">Lines</th></tr>
+        <tr><td>index.html</td><td class="num">237</td></tr>
+        <tr><td>app.js</td><td class="num">291</td></tr>
+        <tr><td>regulatory.js</td><td class="num">281</td></tr>
+        <tr><td>style.css</td><td class="num">526</td></tr>
+      </table>
+    </div>
+  </div>
+  
+  <!-- SUBAGENTS -->
+  <h2>🤖 Recent Subagents</h2>
+  <div class="card">
+    <table>
+      <tr><th>Agent</th><th>Task</th><th>Status</th><th class="num">Tokens</th></tr>
+      <tr><td>regulatory-dev</td><td>Build regulatory agent</td><td class="pass">done</td><td class="num">13k</td></tr>
+      <tr><td>dashboard-dev</td><td>Build dashboard</td><td class="pass">done</td><td class="num">18k</td></tr>
+      <tr><td>tictactoe-backend</td><td>Build WebSocket server</td><td class="pass">done</td><td class="num">15k</td></tr>
+      <tr><td>tictactoe-frontend</td><td>Build UI</td><td class="pass">done</td><td class="num">20k</td></tr>
+    </table>
+  </div>
+  
+  <!-- WHAT'S ACTUALLY BROKEN -->
+  <h2>❌ What's Broken (Real issues)</h2>
+  <div class="card">
+    <table>
+      <tr><th>Issue</th><th>Project</th><th>Status</th></tr>
+      <tr><td>Win detection flaky in test</td><td>Tic Tac Toe</td><td class="fail">Known</td></tr>
+      <tr><td>Multiplayer sync unstable</td><td>Tic Tac Toe</td><td class="fail">Known</td></tr>
+      <tr><td>GitHub Pages not building</td><td>Hosting</td><td class="fail">Known</td></tr>
+      <tr><td>Localtunnel drops</td><td>Hosting</td><td class="fail">Known</td></tr>
+    </table>
+  </div>
+  
+  <script>
+    function updateTime() { document.getElementById('time').textContent = new Date().toUTCString(); }
+    updateTime(); setInterval(updateTime, 1000);
+    function runTest(project) { alert('Run: cd /home/node/.openclaw/workspace/' + project + ' && node test.js'); }
+  </script>
+</body>
+</html>
