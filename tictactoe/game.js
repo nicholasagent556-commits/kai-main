@@ -341,9 +341,14 @@ function isBoardFull(boardState) {
 function endGame(winner, winningLine) {
     gameOver = true;
     
-    const cells = gameMode === 'solo' 
-        ? boardEl.querySelectorAll('.cell') 
-        : boardMultiEl.querySelectorAll('.cell');
+    let cells;
+    if (gameMode === 'solo') {
+        cells = boardEl.querySelectorAll('.cell');
+    } else if (gameMode === 'local') {
+        cells = localBoardEl.querySelectorAll('.cell');
+    } else {
+        cells = boardMultiEl.querySelectorAll('.cell');
+    }
     
     if (winningLine) {
         winningLine.forEach(i => {
@@ -359,6 +364,8 @@ function endGame(winner, winningLine) {
         
         if (gameMode === 'solo') {
             statusEl.textContent = "It's a draw!";
+        } else if (gameMode === 'local') {
+            localStatusEl.textContent = "It's a draw!";
         } else {
             multiStatusGame.textContent = "It's a draw!";
         }
@@ -369,6 +376,10 @@ function endGame(winner, winningLine) {
             scoreX.textContent = scores.X;
             scoreO.textContent = scores.O;
             statusEl.textContent = winner === 'X' ? 'You win!' : 'AI wins!';
+        } else if (gameMode === 'local') {
+            scoreX.textContent = scores.X;
+            scoreO.textContent = scores.O;
+            localStatusEl.textContent = `Player ${winner} wins!`;
         } else {
             scoreX.textContent = scores.X;
             scoreO.textContent = scores.O;
@@ -380,6 +391,8 @@ function endGame(winner, winningLine) {
     
     if (gameMode === 'solo') {
         restartBtn.classList.remove('hidden');
+    } else if (gameMode === 'local') {
+        restartLocalBtn.classList.remove('hidden');
     } else {
         restartMultiBtn.classList.remove('hidden');
     }
